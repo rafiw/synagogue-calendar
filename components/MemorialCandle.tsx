@@ -12,6 +12,8 @@ const MemorialCandle: React.FC<MemorialCandleProps> = ({ size = 40 }) => {
   const glowOpacity = useRef(new Animated.Value(0.5));
 
   useEffect(() => {
+    const easeInOut = Easing.inOut((t: number) => Easing.ease(t));
+
     // Main flame flickering animation
     const flameAnimation = Animated.loop(
       Animated.sequence([
@@ -19,7 +21,7 @@ const MemorialCandle: React.FC<MemorialCandleProps> = ({ size = 40 }) => {
           Animated.timing(flameScale.current, {
             toValue: 1.1,
             duration: 150 + Math.random() * 100,
-            easing: Easing.inOut(Easing.ease),
+            easing: easeInOut,
             useNativeDriver: false,
           }),
           Animated.timing(flameOpacity.current, {
@@ -32,7 +34,7 @@ const MemorialCandle: React.FC<MemorialCandleProps> = ({ size = 40 }) => {
           Animated.timing(flameScale.current, {
             toValue: 0.95,
             duration: 100 + Math.random() * 100,
-            easing: Easing.inOut(Easing.ease),
+            easing: easeInOut,
             useNativeDriver: false,
           }),
           Animated.timing(flameOpacity.current, {
@@ -45,7 +47,7 @@ const MemorialCandle: React.FC<MemorialCandleProps> = ({ size = 40 }) => {
           Animated.timing(flameScale.current, {
             toValue: 1.05,
             duration: 120 + Math.random() * 80,
-            easing: Easing.inOut(Easing.ease),
+            easing: easeInOut,
             useNativeDriver: false,
           }),
           Animated.timing(flameOpacity.current, {
@@ -58,7 +60,7 @@ const MemorialCandle: React.FC<MemorialCandleProps> = ({ size = 40 }) => {
           Animated.timing(flameScale.current, {
             toValue: 1,
             duration: 130 + Math.random() * 70,
-            easing: Easing.inOut(Easing.ease),
+            easing: easeInOut,
             useNativeDriver: false,
           }),
           Animated.timing(flameOpacity.current, {
@@ -76,19 +78,19 @@ const MemorialCandle: React.FC<MemorialCandleProps> = ({ size = 40 }) => {
         Animated.timing(innerFlameScale.current, {
           toValue: 1.15,
           duration: 180,
-          easing: Easing.inOut(Easing.ease),
+          easing: easeInOut,
           useNativeDriver: false,
         }),
         Animated.timing(innerFlameScale.current, {
           toValue: 0.9,
           duration: 120,
-          easing: Easing.inOut(Easing.ease),
+          easing: easeInOut,
           useNativeDriver: false,
         }),
         Animated.timing(innerFlameScale.current, {
           toValue: 1,
           duration: 100,
-          easing: Easing.inOut(Easing.ease),
+          easing: easeInOut,
           useNativeDriver: false,
         }),
       ]),
@@ -100,13 +102,13 @@ const MemorialCandle: React.FC<MemorialCandleProps> = ({ size = 40 }) => {
         Animated.timing(glowOpacity.current, {
           toValue: 0.7,
           duration: 800,
-          easing: Easing.inOut(Easing.ease),
+          easing: easeInOut,
           useNativeDriver: false,
         }),
         Animated.timing(glowOpacity.current, {
           toValue: 0.4,
           duration: 600,
-          easing: Easing.inOut(Easing.ease),
+          easing: easeInOut,
           useNativeDriver: false,
         }),
       ]),
